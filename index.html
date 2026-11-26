@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Thanksgiving from Thanmay (Tan) Jembige</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful but sincere. A data engineer says thank you the way she knows best.
+   IDEA: a SQL query that returns gratitude, then an ETL pipeline that turns rows into autumn leaves.
+   PICTURE: an editor window, then a full-screen canvas where leaves flow through three nodes and gather into "Thank you".
+   COLOUR and TYPE: dusk plum ground, pumpkin, gold and cranberry leaves, slate rows; Fraunces, JetBrains Mono for code, Manrope.
+   LAYOUT: one scene at a time, chapter rail top right, player bar along the bottom, note panel at the end. */
+:root{color-scheme:dark;--ink:#f5ede3;--dim:#a99fae;--gold:#f2b53c;--pump:#e8772e;--berry:#b0344a;--plum:#1d1420;--panel:#16121a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--plum);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif}
+#scene{position:fixed;inset:0;width:100%;height:100%}
+.topbar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--berry),var(--gold));z-index:8;width:0}
+header{position:fixed;inset:0 0 auto 0;z-index:6;display:flex;justify-content:space-between;align-items:flex-start;padding:18px clamp(16px,3vw,32px);pointer-events:none}
+.brand{font:600 13px JetBrains Mono,monospace;color:var(--dim)}
+.brand b{color:var(--gold);font-weight:600}
+nav ol{list-style:none;margin:0;padding:0;display:grid;justify-items:end;pointer-events:auto}
+nav button{background:none;border:0;color:var(--dim);font:500 12px Manrope,sans-serif;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:26px}
+nav button::after{content:"";width:12px;height:1px;background:currentColor;transition:width .3s}
+nav button[aria-current=true]{color:var(--gold)}nav button[aria-current=true]::after{width:24px}
+nav button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* editor */
+.editor{position:fixed;z-index:3;left:50%;top:46%;width:min(780px,92vw);transform:translate(-50%,-50%);background:var(--panel);border:1px solid #2e2632;border-radius:12px;box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden;transition:opacity .2s}
+.chrome{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#1f1924;border-bottom:1px solid #2e2632}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#3a3040}.chrome i:nth-child(1){background:#e0605a}.chrome i:nth-child(2){background:#e8b33c}.chrome i:nth-child(3){background:#5fb86a}
+.tab{margin-left:10px;font:12px JetBrains Mono,monospace;color:#d8cfdc;background:var(--panel);padding:4px 10px;border-radius:6px 6px 0 0}
+.run{margin-left:auto;font:600 12px JetBrains Mono,monospace;background:#2a2230;color:#cfc4d4;border-radius:6px;padding:5px 10px;transition:background .2s,color .2s}
+.run.hot{background:var(--gold);color:#22180a}
+pre{margin:0;padding:16px 0;font:clamp(13px,1.7vw,16px)/1.75 JetBrains Mono,monospace;color:#e6dde9;display:grid;grid-template-columns:44px minmax(0,1fr);overflow-x:auto}
+.ln{color:#5a4f60;text-align:right;padding-right:14px;user-select:none}
+.code{white-space:pre}
+.kw{color:#f2b53c}.str{color:#f08a5d}.cm{color:#7d7186;font-style:italic}.id{color:#9ecbff}
+.caret{display:inline-block;width:2px;height:1.15em;background:var(--gold);vertical-align:-3px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.results{border-top:1px solid #2e2632;font:clamp(12px,1.5vw,14px)/1.4 JetBrains Mono,monospace}
+.results table{width:100%;border-collapse:collapse}
+.results th{text-align:left;color:#8d8296;font-weight:400;padding:8px 16px;border-bottom:1px solid #2e2632;background:#1a151e}
+.results td{padding:9px 16px;border-bottom:1px solid #241e28;color:#ece3ef;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.results tr.on td{opacity:1;transform:none}
+.results td:first-child{color:#d7b98a;width:44%}
+.foot{display:flex;justify-content:space-between;gap:10px;padding:8px 16px;color:#7d7186;font:12px JetBrains Mono,monospace;min-height:34px}
+.foot .ok{color:#7cc68a}
+.spin{display:inline-block;width:10px;height:10px;border:2px solid #7d7186;border-top-color:var(--gold);border-radius:50%;animation:sp .7s linear infinite;vertical-align:-1px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* pipeline labels */
+.node{position:fixed;z-index:3;transform:translate(-50%,0);text-align:center;width:min(220px,30vw);opacity:0;transition:opacity .6s;pointer-events:none}
+.node b{display:block;font:600 clamp(20px,2.6vw,30px)/1.1 Fraunces,Georgia,serif;color:var(--ink)}
+.node span{display:block;font-size:clamp(12px,1.4vw,15px);color:#d6cbd0;margin-top:4px}
+.node.on{opacity:1}
+.cap{position:fixed;z-index:3;left:50%;top:14vh;transform:translateX(-50%);text-align:center;width:min(640px,90vw);opacity:0;transition:opacity .6s;pointer-events:none}
+.cap.on{opacity:1}
+.cap p{margin:0;font:600 clamp(22px,3.2vw,34px)/1.2 Fraunces,Georgia,serif;text-wrap:balance}
+.cap small{display:block;color:var(--dim);font-size:14px;margin-top:8px}
+.sub{position:fixed;z-index:3;text-align:center;transform:translateX(-50%);font:600 clamp(18px,2.4vw,26px)/1.2 Fraunces,Georgia,serif;color:var(--gold);opacity:0;transition:opacity .9s;pointer-events:none;white-space:nowrap}
+.sub.on{opacity:1}
+
+/* note */
+.note{position:fixed;z-index:4;right:clamp(16px,5vw,72px);top:50%;transform:translate(30px,-52%);width:min(430px,40vw);max-height:76vh;overflow:auto;background:#fbf5ec;color:#2b1f22;border-radius:12px;padding:clamp(20px,2.6vw,30px);box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .8s,transform .9s}
+.note.on{opacity:1;transform:translate(0,-52%);pointer-events:auto}
+.note .file{font:12px JetBrains Mono,monospace;color:#8a7a72;margin:0 0 12px}
+.note h3{font:700 26px/1.1 Fraunces,Georgia,serif;margin:0 0 12px;color:var(--berry)}
+.note p{margin:0 0 11px;font-size:15.5px;line-height:1.6}
+.note .sig{font:600 22px Fraunces,Georgia,serif;margin:14px 0 16px}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid #2b1f22;background:#2b1f22;color:#fbf5ec;font:600 14px JetBrains Mono,monospace;cursor:pointer}
+.btn.ghost{background:transparent;color:#2b1f22}
+.btn:focus-visible{outline:3px solid var(--pump);outline-offset:2px}
+.btn[disabled]{opacity:.55;cursor:default}
+.msg{font:13px JetBrains Mono,monospace;color:#2f7a4a;min-height:20px;margin:12px 0 0!important}
+
+/* player */
+.player{position:fixed;left:0;right:0;bottom:0;z-index:7;display:flex;align-items:center;gap:12px;padding:10px clamp(12px,2vw,24px) 14px;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.pbtn{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:var(--ink);cursor:pointer;display:grid;place-items:center;flex:none}
+.pbtn svg{width:16px;height:16px}
+.pbtn:focus-visible,.speed:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+input[type=range]{flex:1;accent-color:var(--gold);height:30px}
+.time{font:12px JetBrains Mono,monospace;color:var(--dim);white-space:nowrap}
+.speed{min-width:40px;height:32px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:none;color:var(--ink);font:500 12px Manrope,sans-serif;cursor:pointer}
+@media(max-width:820px){
+  nav{display:none}
+  .note{left:12px;right:12px;width:auto;top:auto;bottom:70px;transform:translateY(30px);max-height:50vh}
+  .note.on{transform:none}
+  .node span{display:none}
+}
+</style>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="topbar" id="topbar"></div>
+<header>
+  <div class="brand"><b>thanksgiving_2026</b>.sql</div>
+  <nav aria-label="Chapters"><ol id="rail"></ol></nav>
+</header>
+
+<div class="editor" id="editor">
+  <div class="chrome"><i></i><i></i><i></i><span class="tab">thanksgiving_2026.sql</span><span class="run" id="run">▶ Run</span></div>
+  <pre><span class="ln" id="ln"></span><span class="code" id="code"></span></pre>
+  <div class="results">
+    <table><thead><tr><th>moment</th><th>why_it_mattered</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="foot"><span id="status"></span><span>my.year_2026</span></div>
+  </div>
+</div>
+
+<div class="cap" id="cap"><p>Every good pipeline has three stages.</p><small>So does a semester.</small></div>
+<div class="node" id="n0"><b>Extract</b><span>everything I learned this year</span></div>
+<div class="node" id="n1"><b>Transform</b><span>into habits I'm keeping</span></div>
+<div class="node" id="n2"><b>Load</b><span>into whatever comes next</span></div>
+<div class="sub" id="sub">Happy Thanksgiving, everyone.</div>
+
+<article class="note" id="note" aria-hidden="true">
+  <p class="file">README.md</p>
+  <h3>Happy Thanksgiving!</h3>
+  <p>This year I'm grateful for the people who taught me, the teams that trusted me, and everyone who answered a question I was nervous to ask.</p>
+  <p>So I said thank you in the language I know best: a query, a pipeline, and a few hundred leaves.</p>
+  <p>Wishing you a warm Thanksgiving with good food and the people you love.</p>
+  <p class="sig">Thanmay (Tan) Jembige</p>
+  <div class="acts">
+    <button class="btn" id="commit">COMMIT;</button>
+    <button class="btn ghost" id="rerun">Re-run query</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+</article>
+
+<div class="player">
+  <button class="pbtn" id="play" aria-label="Pause"><svg viewBox="0 0 16 16" id="picon"></svg></button>
+  <input type="range" id="seek" min="0" max="34" step="0.01" value="0" aria-label="Timeline">
+  <span class="time" id="time">0:00 / 0:34</span>
+  <button class="speed" id="speed" aria-label="Playback speed">1x</button>
+</div>
+
+<script>
+{
+const DUR=34,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=x=>x*x*(3-2*x),mix=(a,b,t)=>a+(b-a)*t,seg=(t,a,b)=>ease(clamp((t-a)/(b-a)));
+
+// ---------- editor ----------
+const Q=[[['-- thanksgiving_2026.sql','cm']],
+ [['SELECT','kw'],[' moment, why_it_mattered','id']],
+ [['FROM','kw'],['   my.year_2026','id']],
+ [['WHERE','kw'],['  feeling = ',''],["'grateful'",'str']],
+ [['ORDER BY','kw'],[' gratitude ','id'],['DESC','kw'],[';','']]];
+const total=Q.flat().reduce((n,t)=>n+t[0].length,0)+Q.length-1;
+$('ln').innerHTML=Q.map((_,i)=>i+1).join('\n');
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+let lastN=-1;
+function typeTo(n,caret){
+  const key=n+(caret?'c':'');if(key===lastN)return;lastN=key;
+  let left=n,out=[];
+  for(let li=0;li<Q.length&&left>=0;li++){let line='';
+    for(const[s,c]of Q[li]){if(left<=0)break;const part=s.slice(0,left);left-=part.length;line+=c?`<span class="${c}">${esc(part)}</span>`:esc(part)}
+    out.push(line);if(li<Q.length-1)left--; }
+  $('code').innerHTML=out.join('\n')+(caret?'<span class="caret"></span>':'');
+}
+const ROWS=[['Final semester of my MS at ASU','Professors who made hard things click'],['Working at EdPlus','A team that trusted me with real work'],['Every question I was nervous to ask','People who answered anyway'],['Family and friends, near and far','The people who always show up']];
+$('rows').innerHTML=ROWS.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+const trs=[...$('rows').children];
+
+// ---------- canvas ----------
+const cv=$('scene'),ctx=cv.getContext('2d');let W,H,dpr;
+const leafPath=new Path2D('M0 -22 L4 -10 L14 -14 L10 -2 L20 2 L8 6 L10 14 L2 10 L1 22 L-1 22 L-2 10 L-10 14 L-8 6 L-20 2 L-10 -2 L-14 -14 L-4 -10 Z');
+const ovalPath=new Path2D('M0 -18 C10 -10 11 6 0 18 C-11 6 -10 -10 0 -18Z');
+const COLS=['#e8772e','#c4502a','#f2b53c','#b0344a','#d9822b','#9e6a2a'];
+let P=[],targets=[],textBox={x:0,y:0,w:0,h:0},g=8;
+function layout(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const narrow=W<820;
+  const fs=narrow?Math.min(W*.2,H*.13):Math.min(W*.115,H*.2);
+  const cx=narrow?W/2:W*.31, cy=narrow?H*.2:H*.44;
+  const o=document.createElement('canvas');o.width=W;o.height=H;const c=o.getContext('2d');
+  c.fillStyle='#fff';c.textAlign='center';c.textBaseline='middle';c.font=`700 ${fs}px Fraunces, Georgia, serif`;
+  const lines=narrow?['Thank you']:['Thank','you'];
+  lines.forEach((l,i)=>c.fillText(l,cx,cy+(i-(lines.length-1)/2)*fs*.95));
+  g=Math.max(6,Math.round(fs/14));
+  const d=c.getImageData(0,0,W,H).data;targets=[];
+  for(let y=0;y<H;y+=g)for(let x=(y/g%2)*g/2;x<W;x+=g)if(d[((y|0)*W+(x|0))*4+3]>128)targets.push([x,y]);
+  const N=Math.min(targets.length,narrow?520:900);
+  if(targets.length>N){const s=targets.length/N;targets=Array.from({length:N},(_,i)=>targets[Math.floor(i*s)])}
+  textBox={cx,bottom:cy+(lines.length/2)*fs*.95};
+  if(P.length!==targets.length){P=targets.map((_,i)=>({ph:Math.random(),lane:(Math.random()*2-1),c:COLS[i%COLS.length],oval:Math.random()<.3,r:Math.random()*6.28,st:Math.random(),sp:.9+Math.random()*.3}))}
+  // positions for HTML node labels and subtitle
+  const ny=H*.55+Math.min(H*.16,140)*.35+46;
+  ['n0','n1','n2'].forEach((id,i)=>{const e=$(id);e.style.left=(W*[.2,.5,.8][i])+'px';e.style.top=ny+'px'});
+  const s=$('sub');s.style.left=cx+'px';s.style.top=(textBox.bottom+8)+'px';
+}
+layout();addEventListener('resize',layout);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(layout);
+
+const NX=[.2,.5,.8];
+function pathPos(u,lane){
+  const xr=mix(-.08,1.08,u);let pin=1;for(const n of NX)pin=Math.min(pin,Math.abs(n-xr));
+  const spread=Math.min(H*.16,140)*(.18+.82*clamp(pin/.13));
+  return[xr*W,H*.55+lane*spread+Math.sin(u*18+lane*4)*3,xr];
+}
+let commitWall=0;
+function draw(T,now){
+  const bg=ctx.createLinearGradient(0,0,0,H);const warm=seg(T,14,28);
+  bg.addColorStop(0,`rgb(${mix(22,30,warm)|0},${mix(16,16,warm)|0},${mix(26,26,warm)|0})`);
+  bg.addColorStop(1,`rgb(${mix(40,74,warm)|0},${mix(24,30,warm)|0},${mix(32,28,warm)|0})`);
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  // pipeline structure
+  const pv=seg(T,13.6,15.2)*(1-seg(T,23,25));
+  if(pv>0){
+    ctx.globalAlpha=pv*.5;ctx.strokeStyle='#5a4660';ctx.lineWidth=1;
+    for(const s of[-1,1]){ctx.beginPath();for(let u=0;u<=1.001;u+=.01){const[x,y]=pathPos(u,s);u?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()}
+    ctx.globalAlpha=pv;
+    NX.forEach((n,i)=>{const x=n*W,y=H*.55,act=T>14.8+i*2.6;
+      const gl=ctx.createRadialGradient(x,y,0,x,y,70);gl.addColorStop(0,act?'rgba(242,181,60,.35)':'rgba(150,130,160,.15)');gl.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.fillStyle=gl;ctx.beginPath();ctx.arc(x,y,70,0,6.28);ctx.fill();
+      ctx.strokeStyle=act?'#f2b53c':'#6e5a74';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,30,0,6.28);ctx.stroke();
+      ctx.fillStyle=act?'#f2b53c':'#6e5a74';ctx.font='600 16px JetBrains Mono, monospace';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ETL'[i],x,y+1)});
+    ctx.globalAlpha=1;
+  }
+  // particles
+  const vis=seg(T,14,15.5);if(vis<=0)return;
+  const cAge=commitWall?(now-commitWall)/1000:0;
+  for(let i=0;i<P.length;i++){const p=P[i],[tx,ty]=targets[i];
+    const u=((p.ph+(T-14)*.11*p.sp)%1+1)%1;
+    let [x,y,xr]=pathPos(u,p.lane);
+    const a=seg(T,22.5+p.st*2.2,25.2+p.st*2.2);
+    // before assembly, hide particles that have already run past the end
+    let alpha=vis;
+    x=mix(x,tx,a);y=mix(y,ty,a);
+    const leafy=a>0?1:clamp((xr-.47)/.06);
+    let rot=p.r+T*(.6+leafy*.6),sc=g/30*(1.05+p.st*.35);
+    if(a>=1&&!commitWall){x+=Math.sin(T*1.3+i)*1.2;y+=Math.cos(T*1.1+i*.7)*1;rot=p.r+Math.sin(T*.8+i)*.4}
+    if(commitWall){const ag=Math.max(0,cAge-p.st*1.4);const floor=H-60-p.st*40;y=Math.min(floor,ty+50*ag*ag);x=tx+Math.sin(ag*2.2+i)*26*Math.min(ag,1.5);rot=p.r+ag*3}
+    ctx.save();ctx.translate(x,y);ctx.globalAlpha=alpha;
+    if(leafy<.5){ctx.fillStyle='#8fa3b8';ctx.globalAlpha=alpha*.85;ctx.fillRect(-g*.35,-g*.2,g*.7,g*.4)}
+    else{ctx.rotate(rot);ctx.scale(sc,sc);ctx.fillStyle=p.c;ctx.fill(p.oval?ovalPath:leafPath)}
+    ctx.restore();
+    // flash at Transform node
+    if(a===0&&Math.abs(xr-.5)<.012){ctx.fillStyle='rgba(255,230,160,.6)';ctx.beginPath();ctx.arc(x,y,3,0,6.28);ctx.fill()}
+  }
+}
+
+// ---------- chapters & UI ----------
+const chapters=[['Query',0],['Results',7.4],['Extract',15],['Transform',17.6],['Load',20.2],['Thank you',23],['Your note',29.5]];
+$('rail').innerHTML=chapters.map((c,i)=>`<li><button data-i="${i}">${c[0]}</button></li>`).join('');
+const rb=[...$('rail').querySelectorAll('button')];
+$('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b){seekTo(chapters[+b.dataset.i][1]+.01);setPlaying(true)}});
+
+let T=0,playing=!reduce,speed=1,last=performance.now();
+if(reduce)T=DUR;
+function setPlaying(p){playing=p;$('play').setAttribute('aria-label',p?'Pause':'Play');
+  $('picon').innerHTML=p?'<rect x="3" y="2" width="3.5" height="12" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"/>':'<path d="M4 2 L14 8 L4 14Z" fill="currentColor"/>'}
+function seekTo(t){T=clamp(t,0,DUR);if(T<DUR-.2)uncommit()}
+function ui(){
+  // editor
+  const ev=1-seg(T,12.6,13.8);const ed=$('editor');ed.style.opacity=seg(T,0,.6)*ev;ed.style.visibility=ev>0?'visible':'hidden';
+  ed.style.transform=`translate(-50%,-50%) scale(${mix(.96,1,seg(T,0,.6))*mix(1,.94,1-ev)})`;
+  const typed=Math.round(total*clamp((T-.8)/5.4));typeTo(typed,T<6.6);
+  const running=T>=6.4&&T<7.4;$('run').classList.toggle('hot',T>=6.2&&T<7.4);
+  trs.forEach((r,i)=>r.classList.toggle('on',T>=7.5+i*.9));
+  $('status').innerHTML=T<6.4?'':running?'<span class="spin"></span>Running query...':T<11.2?`${Math.min(4,Math.floor((T-7.5)/.9)+1)} rows...`:'<span class="ok">4 rows returned · 0 failed · 0.27 s</span>';
+  // pipeline captions
+  $('cap').classList.toggle('on',T>=14.2&&T<22.6);
+  ['n0','n1','n2'].forEach((id,i)=>$(id).classList.toggle('on',T>=15+i*2.6&&T<23));
+  $('sub').classList.toggle('on',T>=27);
+  const nOn=T>=29.5;$('note').classList.toggle('on',nOn);$('note').setAttribute('aria-hidden',!nOn);document.querySelector('nav').style.opacity=nOn?0:1;
+  let ci=0;chapters.forEach((c,i)=>{if(T>=c[1])ci=i});rb.forEach((b,i)=>b.setAttribute('aria-current',i===ci));
+  $('seek').value=T;$('time').textContent=`0:${String(Math.floor(T)).padStart(2,'0')} / 0:${DUR}`;$('topbar').style.width=(T/DUR*100)+'%';
+}
+function loop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;
+  if(playing){T+=dt*speed;if(T>=DUR){T=DUR;setPlaying(false)}}
+  draw(T,now);ui();requestAnimationFrame(loop);
+}
+setPlaying(playing);requestAnimationFrame(loop);
+$('play').addEventListener('click',()=>{if(!playing&&T>=DUR)seekTo(0);setPlaying(!playing)});
+$('seek').addEventListener('input',e=>seekTo(+e.target.value));
+$('speed').addEventListener('click',()=>{speed=speed===1?2:1;$('speed').textContent=speed+'x'});
+addEventListener('keydown',e=>{if(e.code==='Space'&&e.target===document.body){e.preventDefault();$('play').click()}});
+
+function uncommit(){commitWall=0;$('commit').disabled=false;$('msg').textContent=''}
+$('commit').addEventListener('click',()=>{commitWall=performance.now();$('commit').disabled=true;$('msg').textContent='1 row committed: thanks received. Happy Thanksgiving!'});
+$('rerun').addEventListener('click',()=>{uncommit();seekTo(0);setPlaying(true)});
+}
+</script>
+</body>
+</html>
